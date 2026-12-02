@@ -1,2 +1,16 @@
 hora,zona,temperatura_c,estado
-21:56:11,Almacenamiento,23.0,NORMAL
+22:02:46,Recepcion,22.8,NORMAL
+22:02:46,Recepcion,23.4,NORMAL
+22:02:46,Recepcion,24.1,NORMAL
+22:02:46,Recepcion,24.6,NORMAL
+22:02:46,Recepcion,25.2,ALERTA
+22:02:46,Despacho,21.5,NORMAL
+22:02:46,Despacho,22.0,NORMAL
+22:02:46,Despacho,22.7,NORMAL
+22:02:46,Despacho,23.1,NORMAL
+22:02:46,Despacho,23.6,NORMAL
+22:02:46,Almacenamiento,23.0,NORMAL
+22:02:46,Almacenamiento,24.9,NORMAL
+22:02:46,Almacenamiento,25.0,ALERTA
+22:02:46,Almacenamiento,25.1,ALERTA
+22:02:46,Almacenamiento,25.3,ALERTA
