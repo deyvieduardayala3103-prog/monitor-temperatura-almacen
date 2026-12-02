@@ -1,0 +1,51 @@
+MONITOR DE TEMPERATURA DEL ALMACEN - SENATI PIAD-530
+Deyvi Eduard Ayala Soto
+
+ARCHIVOS
+  entrenar.py              genera lecturas, entrena y crea modelo.tflite (necesita TensorFlow)
+  monitor.py               panel OpenCV + inferencia con modelo.tflite
+  modelo.tflite            modelo ya entrenado (1820 bytes)
+  entrenar_en_colab.ipynb  para entrenar en Google Colab si la PC bloquea TensorFlow
+  requirements.txt         librerias con versiones compatibles
+
+1) INSTALACION (terminal de VS Code, dentro de esta carpeta)
+  python -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install --upgrade pip
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+  .\.venv\Scripts\python.exe -c "import cv2, numpy, pandas, tflite; print('Entorno listo')"
+
+  VS Code: Ctrl+Shift+P > Python: Seleccionar interprete > .venv
+
+2) ENTRENAMIENTO
+  En la PC (solo si TensorFlow no esta bloqueado):
+    .\.venv\Scripts\python.exe -m pip install "tensorflow==2.15.1"
+    .\.venv\Scripts\python.exe entrenar.py
+  Si sale "Control de aplicaciones bloqueo este archivo":
+    abrir entrenar_en_colab.ipynb en colab.research.google.com,
+    ejecutar las celdas y copiar el modelo.tflite descargado a esta carpeta.
+
+3) EJECUCION
+  .\.venv\Scripts\python.exe monitor.py --basico            primer diseno (lectura fija)
+  .\.venv\Scripts\python.exe monitor.py --regla --pruebas   segundo diseno con la regla 25.0 C
+  .\.venv\Scripts\python.exe monitor.py --pruebas           5 lecturas con el modelo TFLite
+  .\.venv\Scripts\python.exe monitor.py --demo              dashboard con las tres zonas
+  .\.venv\Scripts\python.exe monitor.py                     modo interactivo
+
+  Tamano del modelo:  (Get-Item modelo.tflite).Length
+  Las imagenes del panel se guardan en evidencias\  y el historial en historial_monitor.csv
+
+4) TECLAS (primero haga CLIC sobre la ventana del panel)
+  Q o ESC ........ salir (funciona con mayusculas o minusculas)
+  X de la ventana  tambien cierra el programa correctamente
+  ESPACIO ........ siguiente lectura en --pruebas
+  Modo interactivo (la lectura se escribe en la misma ventana):
+    R / A / D o TAB  elegir zona: Recepcion, Almacenamiento, Despacho
+    numeros , .      escribir la temperatura (ejemplo 24,9)
+    RETROCESO        borrar
+    ENTER            registrar (si esta vacio muestra un aviso)
+    N                nueva lectura
+
+NOTA
+  Si TensorFlow no carga, monitor.py usa automaticamente un interprete TFLite
+  escrito en NumPy que lee modelo.tflite (mismos puntajes que tf.lite.Interpreter).
+  OpenCV 5.1 tambien es bloqueado por Windows: usar opencv-python 4.10.0.84.

@@ -1,0 +1,7 @@
+# Versiones que funcionan en las PC del instituto (Windows, Python 3.10)
+opencv-python==4.10.0.84
+numpy<2
+pandas
+tflite
+flatbuffers
+# tensorflow  -> solo si Windows lo permite; si no, entrenar en Google Colab
